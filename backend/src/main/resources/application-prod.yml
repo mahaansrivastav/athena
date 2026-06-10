@@ -1,0 +1,11 @@
+# PROD environment (AWS) - PostgreSQL on RDS.
+# Credentials come from environment variables - NEVER hard-code secrets here.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false

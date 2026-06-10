@@ -1,0 +1,22 @@
+# LOCAL environment - embedded H2 database (no install needed).
+# Data is stored in a file under ./data so your notes survive app restarts.
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/athena;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      # "update" lets Hibernate create/adjust tables from our entities automatically.
+      # Convenient while learning; a real prod system would use migrations (Flyway).
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  # Browse the local database in your browser at http://localhost:8080/h2-console
+  h2:
+    console:
+      enabled: true
+      path: /h2-console

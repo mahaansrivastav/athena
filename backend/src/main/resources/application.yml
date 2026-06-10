@@ -1,0 +1,15 @@
+# Base configuration shared by all environments.
+# Environment-specific settings live in application-local.yml / application-prod.yml.
+spring:
+  application:
+    name: athena
+  profiles:
+    # If no profile is given when the app starts, use "local".
+    default: local
+  jpa:
+    # Disable "open session in view" - it's an anti-pattern that keeps DB
+    # connections open during view rendering. We close them in the service layer.
+    open-in-view: false
+
+server:
+  port: 8080
