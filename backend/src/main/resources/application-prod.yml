@@ -9,3 +9,8 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: false
+
+# Secret comes from an environment variable - never commit the real one.
+athena:
+  jwt:
+    secret: ${JWT_SECRET}
