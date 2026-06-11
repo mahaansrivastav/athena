@@ -13,3 +13,9 @@ spring:
 
 server:
   port: 8080
+
+# App-specific settings. The JWT secret is environment-specific (see local/prod).
+athena:
+  jwt:
+    # How long a login token stays valid: 24 hours (in milliseconds).
+    expiration-ms: 86400000
