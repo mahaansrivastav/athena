@@ -1,7 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
-import HomePage from "./pages/HomePage";
+import WorkspacePage from "./pages/WorkspacePage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import "./App.css";
 
@@ -14,7 +14,7 @@ function App() {
         path="/"
         element={
           <ProtectedRoute>
-            <HomePage />
+            <WorkspacePage />
           </ProtectedRoute>
         }
       />
